@@ -1,0 +1,93 @@
+2016.09.01 02:37:29.763 | cAlgo started
+2016.09.04 22:32:58.774 | cAlgo started
+2016.09.05 05:16:30.774 | cAlgo started
+2016.09.05 07:42:09.869 | cAlgo started
+2016.09.07 06:25:26.155 | cAlgo started
+2016.09.07 07:03:14.556 | → Order OID23214628 is FILLED at 101.475, position PID14477695 closed (07/09/2016 07:03:14.354 UTC+0)
+2016.09.07 07:04:11.150 | → Order OID23215120 is FILLED at 1.12459, position PID14477693 closed (07/09/2016 07:04:10.968 UTC+0)
+2016.09.07 07:30:43.433 | → Order OID23215813 is FILLED at 1.12489, position PID14478175 closed (07/09/2016 07:30:43.144 UTC+0)
+2016.09.07 10:34:39.487 | → Order OID23215342 is FILLED at 1.12507, position PID14478039 closed (07/09/2016 10:34:39.244 UTC+0)
+2016.09.07 12:01:25.880 | → Order OID23215834 is FILLED at 101.695, position PID14478252 closed (07/09/2016 12:01:25.547 UTC+0)
+2016.09.09 09:34:56.003 | cAlgo started
+2016.09.13 07:29:40.012 | cAlgo started
+2016.09.13 12:55:01.040 | → Order OID23363125 is FILLED at 1.12343, position PID14557070 closed (13/09/2016 12:55:00.712 UTC+0)
+2016.09.13 14:43:07.924 | Request to Buy € 2k EURUSD is sent to server
+2016.09.13 14:43:08.440 | → Request to Buy € 2k EURUSD is ACCEPTED, order OID23367817 created (13/09/2016 14:43:08.179 UTC+0)
+2016.09.13 14:43:08.596 | → Order OID23367817 is FILLED at 1.12463, position PID14559199 (13/09/2016 14:43:08.340 UTC+0)
+2016.09.13 14:47:00.498 | Request to close position PID14559199 is sent to server
+2016.09.13 14:47:00.810 | → Request to close position PID14559199 is ACCEPTED, order OID23367913 created (13/09/2016 14:47:00.675 UTC+0)
+2016.09.13 14:47:00.966 | → Order OID23367913 is FILLED at 1.12479, position PID14559199 closed (13/09/2016 14:47:00.745 UTC+0)
+2016.09.13 14:47:01.154 | Request to Buy € 2k EURUSD is sent to server
+2016.09.13 14:47:01.498 | → Request to Buy € 2k EURUSD is ACCEPTED, order OID23367915 created (13/09/2016 14:47:01.295 UTC+0)
+2016.09.13 14:47:01.576 | → Order OID23367915 is FILLED at 1.12479, position PID14559240 (13/09/2016 14:47:01.383 UTC+0)
+2016.09.13 14:48:04.918 | Request to amend position PID14559240 (SL: 1.12099) is sent to server
+2016.09.13 14:48:05.372 | → Request to amend position PID14559240 (SL: 1.12099) is ACCEPTED
+2016.09.13 14:51:01.996 | Request to close position PID14559240 is sent to server
+2016.09.13 14:51:02.277 | → Request to close position PID14559240 is ACCEPTED, order OID23368222 created (13/09/2016 14:51:02.137 UTC+0)
+2016.09.13 14:51:02.449 | → Order OID23368222 is FILLED at 1.12563, position PID14559240 closed (13/09/2016 14:51:02.242 UTC+0)
+2016.09.13 14:51:02.511 | Request to Buy € 2k EURUSD (SL: 38) is sent to server
+2016.09.13 14:51:02.808 | → Request to Buy € 2k EURUSD (SL: 38) is ACCEPTED, order OID23368223 created (13/09/2016 14:51:02.658 UTC+0)
+2016.09.13 14:51:02.871 | → Order OID23368223 is FILLED at 1.12565, position PID14559396 (13/09/2016 14:51:02.724 UTC+0)
+2016.09.13 14:51:30.683 | Request to amend position PID14559396 (TP: 1.12712) is sent to server
+2016.09.13 14:51:30.980 | → Request to amend position PID14559396 (TP: 1.12712) is ACCEPTED
+2016.09.13 14:51:44.386 | Request to amend position PID14559396 (TP: 1.12644) is sent to server
+2016.09.13 14:51:44.777 | → Request to amend position PID14559396 (TP: 1.12644) is ACCEPTED
+2016.09.13 14:51:50.777 | Request to amend position PID14559396 (TP: 1.12723) is sent to server
+2016.09.13 14:51:51.058 | → Request to amend position PID14559396 (TP: 1.12723) is ACCEPTED
+2016.09.13 15:02:25.330 | Request to amend position PID14559396 (TP: 1.12667) is sent to server
+2016.09.13 15:02:25.627 | → Request to amend position PID14559396 (TP: 1.12667) is ACCEPTED
+2016.09.13 18:21:40.074 | → Order OID23368225 is FILLED at 1.12181, position PID14559396 closed (13/09/2016 18:21:39.682 UTC+0)
+2016.09.14 02:10:57.114 | Request to Sell € 1k EURUSD (SL: 38) is sent to server
+2016.09.14 02:10:57.426 | → Request to Sell € 1k EURUSD (SL: 38) is ACCEPTED, order OID23378556 created (14/09/2016 02:10:57.254 UTC+0)
+2016.09.14 02:10:57.520 | → Order OID23378556 is FILLED at 1.12184, position PID14563847 (14/09/2016 02:10:57.354 UTC+0)
+2016.09.14 02:55:36.622 | → Order OID23378959 is FILLED at 102.98, position PID14563978 closed (14/09/2016 02:55:36.443 UTC+0)
+2016.09.14 02:56:06.513 | → Order OID23378963 is FILLED at 1.12189, position PID14563847 closed (14/09/2016 02:56:06.321 UTC+0)
+2016.09.14 02:56:06.606 | Request to Sell € 1k EURUSD (SL: 38) is sent to server
+2016.09.14 02:56:06.888 | → Request to Sell € 1k EURUSD (SL: 38) is ACCEPTED, order OID23378964 created (14/09/2016 02:56:06.744 UTC+0)
+2016.09.14 02:56:06.966 | → Order OID23378964 is FILLED at 1.12186, position PID14564046 (14/09/2016 02:56:06.812 UTC+0)
+2016.09.14 06:50:50.551 | Request to close position PID14564046 is sent to server
+2016.09.14 06:50:50.832 | → Request to close position PID14564046 is ACCEPTED, order OID23381481 created (14/09/2016 06:50:50.688 UTC+0)
+2016.09.14 06:50:51.004 | → Order OID23381481 is FILLED at 1.12367, position PID14564046 closed (14/09/2016 06:50:50.803 UTC+0)
+2016.09.14 06:55:20.100 | Request to Buy € 1k EURUSD (SL: 38) is sent to server
+2016.09.14 06:55:20.381 | → Request to Buy € 1k EURUSD (SL: 38) is ACCEPTED, order OID23381599 created (14/09/2016 06:55:20.235 UTC+0)
+2016.09.14 06:55:20.475 | → Order OID23381599 is FILLED at 1.12415, position PID14565117 (14/09/2016 06:55:20.316 UTC+0)
+2016.09.14 07:00:29.129 | Request to close position PID14565117 is sent to server
+2016.09.14 07:00:29.410 | → Request to close position PID14565117 is ACCEPTED, order OID23381731 created (14/09/2016 07:00:29.268 UTC+0)
+2016.09.14 07:00:29.551 | → Order OID23381731 is FILLED at 1.1232, position PID14565117 closed (14/09/2016 07:00:29.352 UTC+0)
+2016.09.14 08:44:28.082 | Request to Sell € 1k EURUSD (SL: 38) is sent to server
+2016.09.14 08:44:28.394 | → Request to Sell € 1k EURUSD (SL: 38) is ACCEPTED, order OID23386479 created (14/09/2016 08:44:28.213 UTC+0)
+2016.09.14 08:44:28.473 | → Order OID23386479 is FILLED at 1.12163, position PID14567428 (14/09/2016 08:44:28.328 UTC+0)
+2016.09.14 09:22:58.056 | Request to close position PID14567428 is sent to server
+2016.09.14 09:22:58.337 | → Request to close position PID14567428 is ACCEPTED, order OID23388633 created (14/09/2016 09:22:58.193 UTC+0)
+2016.09.14 09:22:58.587 | → Order OID23388633 is FILLED at 1.12331, position PID14567428 closed (14/09/2016 09:22:58.275 UTC+0)
+2016.09.14 09:29:00.698 | cAlgo started
+2016.09.15 19:30:13.286 | Request to Buy € 4k EURUSD (Price: 1.12427, SL: 11, TP: 10, MR: 4) is sent to server
+2016.09.15 19:30:13.770 | → Request to Buy € 4k EURUSD (Price: 1.12427, SL: 11, TP: 10, MR: 4) is ACCEPTED, order OID23438743 created (15/09/2016 19:30:13.495 UTC+0)
+2016.09.15 19:30:13.973 | → Order OID23438743 is FILLED at 1.12427, position PID14591118 (15/09/2016 19:30:13.594 UTC+0)
+2016.09.15 21:27:32.437 | Request to close position PID14591118 is sent to server
+2016.09.15 21:27:32.749 | → Request to close position PID14591118 is ACCEPTED, order OID23439401 created (15/09/2016 21:27:32.592 UTC+0)
+2016.09.15 21:27:32.999 | → Order OID23439401 is FILLED at 1.12444, position PID14591118 closed (15/09/2016 21:27:32.709 UTC+0)
+2016.09.16 02:00:15.862 | cAlgo started
+2016.09.16 23:54:59.033 | cAlgo started
+2016.09.17 10:34:45.710 | cAlgo started
+2016.09.19 13:43:39.538 | cAlgo started
+2016.09.21 07:01:00.635 | cAlgo started
+2016.09.27 05:40:31.227 | cAlgo started
+2016.09.27 06:49:52.957 | cAlgo started
+2016.09.28 02:30:02.075 | Request to Buy € 2k EURUSD (Price: 1.12060, SL: 19, TP: 22, MR: 2) is sent to server
+2016.09.28 02:30:02.560 | → Request to Buy € 2k EURUSD (Price: 1.12060, SL: 19, TP: 22, MR: 2) is ACCEPTED, order OID23656429 created (28/09/2016 02:30:02.263 UTC+0)
+2016.09.28 02:30:02.778 | → Order OID23656429 is FILLED at 1.12060, position PID14693296 (28/09/2016 02:30:02.385 UTC+0)
+2016.09.28 04:01:10.743 | Request to close position PID14693296 is sent to server
+2016.09.28 04:01:11.087 | → Request to close position PID14693296 is ACCEPTED, order OID23657030 created (28/09/2016 04:01:10.907 UTC+0)
+2016.09.28 04:01:11.337 | → Order OID23657030 is FILLED at 1.12121, position PID14693296 closed (28/09/2016 04:01:11.012 UTC+0)
+2016.09.28 18:15:00.771 | Request to Sell € 2k EURUSD (Price: 1.12159, SL: 19, TP: 22, MR: 2) is sent to server
+2016.09.28 18:15:01.099 | → Request to Sell € 2k EURUSD (Price: 1.12159, SL: 19, TP: 22, MR: 2) is ACCEPTED, order OID23695346 created (28/09/2016 18:15:00.905 UTC+0)
+2016.09.28 18:15:01.193 | → Order OID23695346 is FILLED at 1.12159, position PID14721469 (28/09/2016 18:15:01.020 UTC+0)
+2016.09.29 04:10:24.718 | → Order OID23695348 is FILLED at 1.12349, position PID14721469 closed (29/09/2016 04:10:24.440 UTC+0)
+2016.09.29 17:26:33.159 | cAlgo started
+2016.09.30 07:15:22.485 | Request to Buy 1 Oz XAUUSD is sent to server
+2016.09.30 07:15:22.969 | → Request to Buy 1 Oz XAUUSD is ACCEPTED, order OID23804130 created (30/09/2016 07:15:22.672 UTC+0)
+2016.09.30 07:15:23.157 | → Order OID23804130 is FILLED at 1324.16, position PID14809743 (30/09/2016 07:15:22.820 UTC+0)
+2016.09.30 07:16:23.340 | Request to close position PID14809743 is sent to server
+2016.09.30 07:16:23.653 | → Request to close position PID14809743 is ACCEPTED, order OID23804205 created (30/09/2016 07:16:23.502 UTC+0)
+2016.09.30 07:16:23.887 | → Order OID23804205 is FILLED at 1324.14, position PID14809743 closed (30/09/2016 07:16:23.566 UTC+0)

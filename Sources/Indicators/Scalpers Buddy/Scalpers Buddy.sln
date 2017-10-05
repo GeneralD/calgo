@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Scalpers Buddy", "Scalpers Buddy\Scalpers Buddy.csproj", "{40050649-08CC-4A5B-8ED1-9744309F8FF3}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://phayes.visualstudio.com/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Scalpers\u0020Buddy\\Scalpers\u0020Buddy.csproj
+		SccProjectName1 = Scalpers\u0020Buddy
+		SccLocalPath1 = Scalpers\u0020Buddy
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{40050649-08CC-4A5B-8ED1-9744309F8FF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40050649-08CC-4A5B-8ED1-9744309F8FF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40050649-08CC-4A5B-8ED1-9744309F8FF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40050649-08CC-4A5B-8ED1-9744309F8FF3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

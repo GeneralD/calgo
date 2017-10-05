@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Draw Spread", "Draw Spread\Draw Spread.csproj", "{97160C08-DE3A-4C4B-94C7-AD935FBB801D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{97160C08-DE3A-4C4B-94C7-AD935FBB801D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{97160C08-DE3A-4C4B-94C7-AD935FBB801D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{97160C08-DE3A-4C4B-94C7-AD935FBB801D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{97160C08-DE3A-4C4B-94C7-AD935FBB801D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snake Force", "Snake Force\Snake Force.csproj", "{D465A06C-303F-4E78-BB2C-A309B3E355EA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D465A06C-303F-4E78-BB2C-A309B3E355EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D465A06C-303F-4E78-BB2C-A309B3E355EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D465A06C-303F-4E78-BB2C-A309B3E355EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D465A06C-303F-4E78-BB2C-A309B3E355EA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

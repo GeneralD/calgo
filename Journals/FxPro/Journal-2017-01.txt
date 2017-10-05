@@ -1,0 +1,17 @@
+2017.01.05 12:39:52.588 | cAlgo started
+2017.01.09 08:42:01.087 | cAlgo started
+2017.01.10 14:05:56.393 | cAlgo started
+2017.01.15 09:20:24.407 | Limit order to Buy € 1k EURUSD (Price: 1.06436) is sent to server
+2017.01.15 09:20:24.970 | → Limit order OID90070202 to Buy € 1k EURUSD (Price: 1.06436) is ACCEPTED (15/01/2017 09:20:24.580 UTC+0)
+2017.01.15 09:20:42.798 | Request to CANCEL order OID90070202 is sent to server
+2017.01.15 09:20:43.126 | → Limit order to BUY € 1k EURUSD OID90070202 is CANCELLED (15/01/2017 09:20:42.946 UTC+0)
+2017.01.15 09:20:48.829 | Request to close position PID56119692 is sent to server
+2017.01.15 09:20:49.189 | → Failed to close position PID56119692 with error "MARKET_CLOSED"
+2017.01.30 04:53:40.090 | cAlgo started
+2017.01.30 08:34:57.021 | cAlgo started
+2017.01.30 11:14:56.704 | cAlgo started
+2017.01.30 15:49:17.537 | cAlgo started
+2017.01.31 08:55:59.708 | Request to close position PID56119692 is sent to server
+2017.01.31 08:56:00.098 | → Request to close position PID56119692 is ACCEPTED, order OID91546825 created (31/01/2017 08:55:59.902 UTC+0)
+2017.01.31 08:56:00.270 | → Order OID91546825 is FILLED at 113.862, position PID56119692 closed (31/01/2017 08:56:00.008 UTC+0)
+2017.01.31 11:21:42.499 | cAlgo started

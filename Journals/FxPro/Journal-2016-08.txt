@@ -1,0 +1,178 @@
+2016.08.01 02:37:18.009 | cAlgo started
+2016.08.01 09:30:46.119 | cAlgo started
+2016.08.03 16:07:43.935 | cAlgo started
+2016.08.03 17:03:19.020 | cAlgo started
+2016.08.04 05:58:36.512 | cAlgo started
+2016.08.04 06:13:57.150 | cAlgo started
+2016.08.05 01:40:58.161 | cAlgo started
+2016.08.06 03:33:25.050 | cAlgo started
+2016.08.09 14:42:36.713 | cAlgo started
+2016.08.10 07:08:39.024 | cAlgo started
+2016.08.13 04:15:51.871 | cAlgo started
+2016.08.14 07:47:05.930 | cAlgo started
+2016.08.15 05:37:27.587 | cAlgo started
+2016.08.16 06:03:34.942 | cAlgo started
+2016.08.16 06:54:01.118 | Request to Sell € 1k EURUSD (Price: 1.12425, MR: 0) is sent to server
+2016.08.16 06:54:02.227 | → Request to Sell € 1k EURUSD (Price: 1.12425, MR: 0) is ACCEPTED, order OID79698415 created (16/08/2016 06:54:01.361 UTC+0)
+2016.08.16 06:54:02.696 | → Order OID79698415 is FILLED at 1.12425, position PID52992899 (16/08/2016 06:54:01.463 UTC+0)
+2016.08.16 06:54:02.774 | Request to amend position PID52992899 (TP: 1.12375) is sent to server
+2016.08.16 06:54:03.165 | → Request to amend position PID52992899 (TP: 1.12375) is ACCEPTED
+2016.08.16 07:00:57.923 | → Order OID79698418 is FILLED at 1.12375, position PID52992899 closed (16/08/2016 07:00:57.552 UTC+0)
+2016.08.16 07:00:57.986 | Request to Sell € 1k EURUSD (Price: 1.12371, MR: 0) is sent to server
+2016.08.16 07:00:58.283 | → Request to Sell € 1k EURUSD (Price: 1.12371, MR: 0) is ACCEPTED, order OID79698931 created (16/08/2016 07:00:58.147 UTC+0)
+2016.08.16 07:00:58.470 | → Order OID79698931 is FILLED at 1.12371, position PID52993145 (16/08/2016 07:00:58.242 UTC+0)
+2016.08.16 07:00:58.533 | Request to amend position PID52993145 (TP: 1.12321) is sent to server
+2016.08.16 07:00:58.845 | → Request to amend position PID52993145 (TP: 1.12321) is ACCEPTED
+2016.08.16 07:03:56.979 | Request to Sell € 3k EURUSD (Price: 1.12414, MR: 0) is sent to server
+2016.08.16 07:03:57.416 | → Request to Sell € 3k EURUSD (Price: 1.12414, MR: 0) is ACCEPTED, order OID79699121 created (16/08/2016 07:03:57.274 UTC+0)
+2016.08.16 07:03:57.494 | → Order OID79699121 is FILLED at 1.12415, position PID52993243 (16/08/2016 07:03:57.338 UTC+0)
+2016.08.16 07:03:57.557 | Request to amend position PID52993145 (TP: 1.12354) is sent to server
+2016.08.16 07:03:57.854 | → Request to amend position PID52993145 (TP: 1.12354) is ACCEPTED
+2016.08.16 07:03:57.854 | Request to amend position PID52993243 (TP: 1.12354) is sent to server
+2016.08.16 07:03:58.229 | → Request to amend position PID52993243 (TP: 1.12354) is ACCEPTED
+2016.08.16 07:07:37.141 | → Order OID79699123 is FILLED at 1.12353, position PID52993243 closed (16/08/2016 07:07:36.856 UTC+0)
+2016.08.16 07:07:37.204 | → Order OID79698933 is FILLED at 1.12353, position PID52993145 closed (16/08/2016 07:07:36.872 UTC+0)
+2016.08.16 07:07:37.250 | Request to Sell € 1k EURUSD (Price: 1.12347, MR: 0) is sent to server
+2016.08.16 07:07:37.625 | → Request to Sell € 1k EURUSD (Price: 1.12347, MR: 0) is ACCEPTED, order OID79699354 created (16/08/2016 07:07:37.405 UTC+0)
+2016.08.16 07:07:37.719 | → Order OID79699354 is FILLED at 1.12351, position PID52993347 (16/08/2016 07:07:37.498 UTC+0)
+2016.08.16 07:07:37.860 | Request to amend position PID52993347 (TP: 1.12301) is sent to server
+2016.08.16 07:07:38.172 | → Request to amend position PID52993347 (TP: 1.12301) is ACCEPTED
+2016.08.16 07:23:44.593 | Request to Sell € 3k EURUSD (Price: 1.12393, MR: 0) is sent to server
+2016.08.16 07:23:44.874 | → Request to Sell € 3k EURUSD (Price: 1.12393, MR: 0) is ACCEPTED, order OID79700042 created (16/08/2016 07:23:44.739 UTC+0)
+2016.08.16 07:23:44.983 | → Order OID79700042 is REJECTED with error ""
+2016.08.16 07:24:32.108 | Request to Sell € 3k EURUSD (Price: 1.12392, MR: 0) is sent to server
+2016.08.16 07:24:32.452 | → Request to Sell € 3k EURUSD (Price: 1.12392, MR: 0) is ACCEPTED, order OID79700050 created (16/08/2016 07:24:32.268 UTC+0)
+2016.08.16 07:24:32.546 | → Order OID79700050 is FILLED at 1.12392, position PID52993658 (16/08/2016 07:24:32.382 UTC+0)
+2016.08.16 07:24:32.577 | Request to amend position PID52993347 (TP: 1.12332) is sent to server
+2016.08.16 07:24:32.905 | → Request to amend position PID52993347 (TP: 1.12332) is ACCEPTED
+2016.08.16 07:24:32.952 | Request to amend position PID52993658 (TP: 1.12332) is sent to server
+2016.08.16 07:24:33.249 | → Request to amend position PID52993658 (TP: 1.12332) is ACCEPTED
+2016.08.16 07:25:16.211 | Request to Sell € 7k EURUSD (Price: 1.12433, MR: 0) is sent to server
+2016.08.16 07:25:16.633 | → Request to Sell € 7k EURUSD (Price: 1.12433, MR: 0) is ACCEPTED, order OID79700137 created (16/08/2016 07:25:16.492 UTC+0)
+2016.08.16 07:25:16.774 | → Order OID79700137 is FILLED at 1.12433, position PID52993696 (16/08/2016 07:25:16.581 UTC+0)
+2016.08.16 07:25:16.961 | Request to amend position PID52993347 (TP: 1.12364) is sent to server
+2016.08.16 07:25:17.258 | → Request to amend position PID52993347 (TP: 1.12364) is ACCEPTED
+2016.08.16 07:25:17.336 | Request to amend position PID52993658 (TP: 1.12364) is sent to server
+2016.08.16 07:25:17.649 | → Request to amend position PID52993658 (TP: 1.12364) is ACCEPTED
+2016.08.16 07:25:17.696 | Request to amend position PID52993696 (TP: 1.12364) is sent to server
+2016.08.16 07:25:18.367 | → Request to amend position PID52993696 (TP: 1.12364) is ACCEPTED
+2016.08.16 07:35:03.723 | Request to Sell € 18k EURUSD (Price: 1.12474, MR: 0) is sent to server
+2016.08.16 07:35:04.348 | → Request to Sell € 18k EURUSD (Price: 1.12474, MR: 0) is ACCEPTED, order OID79700682 created (16/08/2016 07:35:04.045 UTC+0)
+2016.08.16 07:35:04.379 | → Order OID79700682 is FILLED at 1.12475, position PID52993925 (16/08/2016 07:35:04.102 UTC+0)
+2016.08.16 07:35:04.645 | Request to amend position PID52993347 (TP: 1.12402) is sent to server
+2016.08.16 07:35:05.004 | → Request to amend position PID52993347 (TP: 1.12402) is ACCEPTED
+2016.08.16 07:35:05.035 | Request to amend position PID52993658 (TP: 1.12402) is sent to server
+2016.08.16 07:35:05.442 | → Request to amend position PID52993658 (TP: 1.12402) is ACCEPTED
+2016.08.16 07:35:05.457 | Request to amend position PID52993696 (TP: 1.12402) is sent to server
+2016.08.16 07:35:05.988 | → Request to amend position PID52993696 (TP: 1.12402) is ACCEPTED
+2016.08.16 07:35:06.051 | Request to amend position PID52993925 (TP: 1.12402) is sent to server
+2016.08.16 07:35:06.426 | → Request to amend position PID52993925 (TP: 1.12402) is ACCEPTED
+2016.08.16 07:35:48.160 | Request to Sell € 46k EURUSD (Price: 1.12516, MR: 0) is sent to server
+2016.08.16 07:35:48.613 | → Request to Sell € 46k EURUSD (Price: 1.12516, MR: 0) is ACCEPTED, order OID79700762 created (16/08/2016 07:35:48.346 UTC+0)
+2016.08.16 07:35:48.613 | → Order OID79700762 is REJECTED with error ""
+2016.08.16 07:35:48.660 | Request to Sell € 46k EURUSD (Price: 1.12516, MR: 0) is sent to server
+2016.08.16 07:35:49.192 | → Request to Sell € 46k EURUSD (Price: 1.12516, MR: 0) is ACCEPTED, order OID79700771 created (16/08/2016 07:35:48.810 UTC+0)
+2016.08.16 07:35:49.192 | → Order OID79700771 is REJECTED with error ""
+2016.08.16 07:36:06.988 | Request to Sell € 46k EURUSD (Price: 1.12516, MR: 0) is sent to server
+2016.08.16 07:36:07.473 | → Request to Sell € 46k EURUSD (Price: 1.12516, MR: 0) is ACCEPTED, order OID79700806 created (16/08/2016 07:36:07.200 UTC+0)
+2016.08.16 07:36:07.582 | → Order OID79700806 is FILLED at 1.12521, position PID52993974 (16/08/2016 07:36:07.399 UTC+0)
+2016.08.16 07:36:07.770 | Request to amend position PID52993347 (TP: 1.12444) is sent to server
+2016.08.16 07:36:08.254 | → Request to amend position PID52993347 (TP: 1.12444) is ACCEPTED
+2016.08.16 07:36:08.301 | Request to amend position PID52993658 (TP: 1.12444) is sent to server
+2016.08.16 07:36:08.692 | → Request to amend position PID52993658 (TP: 1.12444) is ACCEPTED
+2016.08.16 07:36:08.723 | Request to amend position PID52993696 (TP: 1.12444) is sent to server
+2016.08.16 07:36:09.129 | → Request to amend position PID52993696 (TP: 1.12444) is ACCEPTED
+2016.08.16 07:36:09.176 | Request to amend position PID52993925 (TP: 1.12444) is sent to server
+2016.08.16 07:36:09.567 | → Request to amend position PID52993925 (TP: 1.12444) is ACCEPTED
+2016.08.16 07:36:09.598 | Request to amend position PID52993974 (TP: 1.12444) is sent to server
+2016.08.16 07:36:10.051 | → Request to amend position PID52993974 (TP: 1.12444) is ACCEPTED
+2016.08.16 07:36:56.793 | Request to Sell € 119k EURUSD (Price: 1.12567, MR: 0) is sent to server
+2016.08.16 07:36:57.449 | → Request to Sell € 119k EURUSD (Price: 1.12567, MR: 0) is ACCEPTED, order OID79700970 created (16/08/2016 07:36:57.030 UTC+0)
+2016.08.16 07:36:57.464 | → Order OID79700970 is FILLED at 1.12568, position PID52994050 (16/08/2016 07:36:57.123 UTC+0)
+2016.08.16 07:36:57.652 | Request to amend position PID52993347 (TP: 1.12490) is sent to server
+2016.08.16 07:36:58.949 | → Request to amend position PID52993347 (TP: 1.12490) is ACCEPTED
+2016.08.16 07:36:58.980 | Request to amend position PID52993658 (TP: 1.12490) is sent to server
+2016.08.16 07:36:59.761 | → Request to amend position PID52993658 (TP: 1.12490) is ACCEPTED
+2016.08.16 07:36:59.777 | Request to amend position PID52993696 (TP: 1.12490) is sent to server
+2016.08.16 07:37:00.230 | → Request to amend position PID52993696 (TP: 1.12490) is ACCEPTED
+2016.08.16 07:37:00.277 | Request to amend position PID52993925 (TP: 1.12490) is sent to server
+2016.08.16 07:37:00.996 | → Request to amend position PID52993925 (TP: 1.12490) is ACCEPTED
+2016.08.16 07:37:01.027 | Request to amend position PID52993974 (TP: 1.12490) is sent to server
+2016.08.16 07:37:01.464 | → Request to amend position PID52993974 (TP: 1.12490) is ACCEPTED
+2016.08.16 07:37:01.527 | Request to amend position PID52994050 (TP: 1.12490) is sent to server
+2016.08.16 07:37:01.933 | → Request to amend position PID52994050 (TP: 1.12490) is ACCEPTED
+2016.08.16 07:37:46.824 | Request to Sell € 309k EURUSD (Price: 1.12610, MR: 0) is sent to server
+2016.08.16 07:37:47.308 | → Request to Sell € 309k EURUSD (Price: 1.12610, MR: 0) is ACCEPTED, order OID79701100 created (16/08/2016 07:37:47.005 UTC+0)
+2016.08.16 07:37:47.308 | → Order OID79701100 is REJECTED with error ""
+2016.08.16 07:37:47.371 | Request to Sell € 309k EURUSD (Price: 1.12609, MR: 0) is sent to server
+2016.08.16 07:37:47.855 | → Request to Sell € 309k EURUSD (Price: 1.12609, MR: 0) is ACCEPTED, order OID79701102 created (16/08/2016 07:37:47.561 UTC+0)
+2016.08.16 07:37:47.855 | → Order OID79701102 is REJECTED with error ""
+2016.08.16 07:37:47.918 | Request to Sell € 309k EURUSD (Price: 1.12609, MR: 0) is sent to server
+2016.08.16 07:37:48.324 | → Request to Sell € 309k EURUSD (Price: 1.12609, MR: 0) is ACCEPTED, order OID79701105 created (16/08/2016 07:37:48.127 UTC+0)
+2016.08.16 07:37:48.418 | → Order OID79701105 is PARTIALLY FILLED for € 200k at 1.12611, position PID52994095 
+2016.08.16 07:37:48.418 | → Order OID79701105 is REJECTED with error ""
+2016.08.16 07:37:48.574 | Request to amend position PID52993347 (TP: 1.12526) is sent to server
+2016.08.16 07:37:49.230 | → Request to amend position PID52993347 (TP: 1.12526) is ACCEPTED
+2016.08.16 07:37:49.355 | Request to amend position PID52993658 (TP: 1.12526) is sent to server
+2016.08.16 07:37:49.746 | → Request to amend position PID52993658 (TP: 1.12526) is ACCEPTED
+2016.08.16 07:37:49.777 | Request to amend position PID52993696 (TP: 1.12526) is sent to server
+2016.08.16 07:37:50.355 | → Request to amend position PID52993696 (TP: 1.12526) is ACCEPTED
+2016.08.16 07:37:50.386 | Request to amend position PID52993925 (TP: 1.12526) is sent to server
+2016.08.16 07:37:50.808 | → Request to amend position PID52993925 (TP: 1.12526) is ACCEPTED
+2016.08.16 07:37:50.839 | Request to amend position PID52993974 (TP: 1.12526) is sent to server
+2016.08.16 07:37:51.246 | → Request to amend position PID52993974 (TP: 1.12526) is ACCEPTED
+2016.08.16 07:37:51.277 | Request to amend position PID52994050 (TP: 1.12526) is sent to server
+2016.08.16 07:37:51.886 | → Request to amend position PID52994050 (TP: 1.12526) is ACCEPTED
+2016.08.16 07:37:51.918 | Request to amend position PID52994095 (TP: 1.12526) is sent to server
+2016.08.16 07:37:52.543 | → Request to amend position PID52994095 (TP: 1.12526) is ACCEPTED
+2016.08.16 07:58:06.513 | Request to Sell € 803k EURUSD (Price: 1.12655, MR: 0) is sent to server
+2016.08.16 07:58:07.670 | → Request to Sell € 803k EURUSD (Price: 1.12655, MR: 0) is ACCEPTED, order OID79702356 created (16/08/2016 07:58:06.675 UTC+0)
+2016.08.16 07:58:07.795 | → Order OID79702356 is REJECTED with error "NOT_ENOUGH_MONEY"
+2016.08.16 14:35:02.765 | cAlgo started
+2016.08.16 14:55:16.229 | Request to Sell € 1k EURUSD (Price: 1.12647, MR: 0) is sent to server
+2016.08.16 14:55:16.964 | → Request to Sell € 1k EURUSD (Price: 1.12647, MR: 0) is ACCEPTED, order OID79729680 created (16/08/2016 14:55:16.438 UTC+0)
+2016.08.16 14:55:17.011 | → Order OID79729680 is REJECTED with error ""
+2016.08.16 14:55:17.120 | Request to Sell € 1k EURUSD (Price: 1.12643, MR: 0) is sent to server
+2016.08.16 14:55:17.448 | → Request to Sell € 1k EURUSD (Price: 1.12643, MR: 0) is ACCEPTED, order OID79729681 created (16/08/2016 14:55:17.276 UTC+0)
+2016.08.16 14:55:17.714 | → Order OID79729681 is FILLED at 1.12643, position PID53007437 (16/08/2016 14:55:17.358 UTC+0)
+2016.08.16 14:55:18.386 | Request to amend position PID53007437 (TP: 1.12613) is sent to server
+2016.08.16 14:55:18.808 | → Request to amend position PID53007437 (TP: 1.12613) is ACCEPTED
+2016.08.16 14:57:44.073 | → Order OID79729683 is FILLED at 1.12613, position PID53007437 closed (16/08/2016 14:57:43.833 UTC+0)
+2016.08.16 14:57:44.104 | Request to Sell € 1k EURUSD (Price: 1.12610, MR: 0) is sent to server
+2016.08.16 14:57:44.401 | → Request to Sell € 1k EURUSD (Price: 1.12610, MR: 0) is ACCEPTED, order OID79729807 created (16/08/2016 14:57:44.252 UTC+0)
+2016.08.16 14:57:44.479 | → Order OID79729807 is REJECTED with error ""
+2016.08.16 14:57:44.479 | Request to Sell € 1k EURUSD (Price: 1.12608, MR: 0) is sent to server
+2016.08.16 14:57:44.776 | → Request to Sell € 1k EURUSD (Price: 1.12608, MR: 0) is ACCEPTED, order OID79729810 created (16/08/2016 14:57:44.628 UTC+0)
+2016.08.16 14:57:44.870 | → Order OID79729810 is REJECTED with error ""
+2016.08.16 14:57:44.870 | Request to Sell € 1k EURUSD (Price: 1.12606, MR: 0) is sent to server
+2016.08.16 14:57:45.276 | → Request to Sell € 1k EURUSD (Price: 1.12606, MR: 0) is ACCEPTED, order OID79729813 created (16/08/2016 14:57:45.127 UTC+0)
+2016.08.16 14:57:45.370 | → Order OID79729813 is FILLED at 1.12606, position PID53007497 (16/08/2016 14:57:45.194 UTC+0)
+2016.08.16 14:57:45.620 | Request to amend position PID53007497 (TP: 1.12576) is sent to server
+2016.08.16 14:57:45.948 | → Request to amend position PID53007497 (TP: 1.12576) is ACCEPTED
+2016.08.16 15:14:41.539 | Request to Sell € 1k EURUSD (Price: 1.12710, MR: 0) is sent to server
+2016.08.16 15:14:42.023 | → Request to Sell € 1k EURUSD (Price: 1.12710, MR: 0) is ACCEPTED, order OID79731026 created (16/08/2016 15:14:41.751 UTC+0)
+2016.08.16 15:14:42.055 | → Order OID79731026 is FILLED at 1.12711, position PID53008022 (16/08/2016 15:14:41.821 UTC+0)
+2016.08.16 15:14:42.101 | Request to amend position PID53007497 (TP: 1.12628) is sent to server
+2016.08.16 15:14:43.101 | → Request to amend position PID53007497 (TP: 1.12628) is ACCEPTED
+2016.08.16 15:14:43.117 | Request to amend position PID53008022 (TP: 1.12628) is sent to server
+2016.08.16 15:14:43.555 | → Request to amend position PID53008022 (TP: 1.12628) is ACCEPTED
+2016.08.16 15:35:32.626 | Request to Sell € 1k EURUSD (Price: 1.12813, MR: 0) is sent to server
+2016.08.16 15:35:33.001 | → Request to Sell € 1k EURUSD (Price: 1.12813, MR: 0) is ACCEPTED, order OID79732448 created (16/08/2016 15:35:32.840 UTC+0)
+2016.08.16 15:35:33.111 | → Order OID79732448 is FILLED at 1.12813, position PID53008661 (16/08/2016 15:35:32.921 UTC+0)
+2016.08.16 15:35:33.423 | Request to amend position PID53007497 (TP: 1.12680) is sent to server
+2016.08.16 15:35:33.783 | → Request to amend position PID53007497 (TP: 1.12680) is ACCEPTED
+2016.08.16 15:35:33.783 | Request to amend position PID53008022 (TP: 1.12680) is sent to server
+2016.08.16 15:35:34.095 | → Request to amend position PID53008022 (TP: 1.12680) is ACCEPTED
+2016.08.16 15:35:34.111 | Request to amend position PID53008661 (TP: 1.12680) is sent to server
+2016.08.16 15:35:34.454 | → Request to amend position PID53008661 (TP: 1.12680) is ACCEPTED
+2016.08.17 01:34:29.311 | Request to Buy € 1k EURUSD (Price: 1.12890, MR: 0) is sent to server
+2016.08.17 01:34:29.639 | → Request to Buy € 1k EURUSD (Price: 1.12890, MR: 0) is ACCEPTED, order OID79745922 created (17/08/2016 01:34:29.468 UTC+0)
+2016.08.17 01:34:29.733 | → Order OID79745922 is FILLED at 1.12890, position PID53014948 (17/08/2016 01:34:29.584 UTC+0)
+2016.08.17 01:34:29.764 | Request to amend position PID53014948 (TP: 1.12920) is sent to server
+2016.08.17 01:34:30.077 | → Request to amend position PID53014948 (TP: 1.12920) is ACCEPTED
+2016.08.17 03:42:58.840 | cAlgo started
+2016.08.18 07:18:05.832 | cAlgo started
+2016.08.23 06:55:42.256 | cAlgo started
+2016.08.23 07:31:30.100 | cAlgo started
+2016.08.25 14:56:45.681 | cAlgo started
+2016.08.26 01:37:04.497 | cAlgo started
