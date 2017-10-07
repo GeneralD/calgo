@@ -1,4 +1,0 @@
-2017.04.26 06:54:57.879 | cAlgo started
-2017.04.27 00:45:43.430 | cAlgo started
-2017.04.28 01:59:03.928 | cAlgo started
-2017.04.28 04:28:04.472 | cAlgo started

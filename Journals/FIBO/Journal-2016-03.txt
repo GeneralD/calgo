@@ -1,5 +1,0 @@
-2016.03.15 17:54:52.144 | cAlgo started
-2016.03.21 00:00:44.393 | cAlgo started
-2016.03.21 02:44:02.511 | cAlgo started
-2016.03.28 08:04:05.613 | cAlgo started
-2016.03.29 14:10:12.358 | cAlgo started
