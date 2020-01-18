@@ -64,5 +64,9 @@
       <Project>{23759216-9401-45D1-901A-D8F09C5101A6}</Project>
       <Name>Bandwidth</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\Indicators\Perfect Order\Perfect Order\Perfect Order.csproj">
+      <Project>{C64B9D8A-12E1-4332-84E6-D70947A8F219}</Project>
+      <Name>Perfect Order</Name>
+    </ProjectReference>
   </ItemGroup>
 </Project>

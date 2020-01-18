@@ -1,7 +1,5 @@
-﻿using System;
-using cAlgo.API;
+﻿using cAlgo.API;
 using cAlgo.API.Indicators;
-using cAlgo.Indicators;
 
 namespace cAlgo.Indicators {
 	[Indicator(IsOverlay = false, AccessRights = AccessRights.None)]
@@ -18,7 +16,7 @@ namespace cAlgo.Indicators {
 		[Parameter("Standard Deviation", DefaultValue = 2.0)]
 		public double std { get; set; }
 
-		[Output("Main", Color = Colors.Red)]
+		[Output("Main", LineColor = "#FF0000")]
 		public IndicatorDataSeries Result { get; set; }
 
 		BollingerBands bb;

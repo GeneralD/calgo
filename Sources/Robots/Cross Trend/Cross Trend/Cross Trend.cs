@@ -10,7 +10,6 @@ namespace cAlgo.Robots {
 	public class CrossTrend : Robot {
 
 		#region Indicator Params
-
 		[Parameter("BB Data Source")]
 		public DataSeries BBSource { get; set; }
 
@@ -25,6 +24,15 @@ namespace cAlgo.Robots {
 		#endregion
 
 		#region Trade Conditions
+		[Parameter("Setting TimeZone", DefaultValue = +9, MinValue = -12, MaxValue = +12)]
+		public int UTFDiff { get; set; }
+
+		[Parameter("When Resume Trading", DefaultValue = 16, MinValue = 0, MaxValue = 24)]
+		public int TradingResumeHour { get; set; }
+
+		[Parameter("When Pause Trading", DefaultValue = 24, MinValue = 0, MaxValue = 24)]
+		public int TradingPauseHour { get; set; }
+
 		[Parameter("Min Band Width (Symbol 1)", DefaultValue = 0.003d, MinValue = 0d, MaxValue = 0.01d, Step = 0.0001)]
 		public double MinBBWidth1 { get; set; }
 
@@ -33,6 +41,7 @@ namespace cAlgo.Robots {
 		#endregion
 
 		private Bandwidth bandwidth1, bandwidth2;
+		private PerfectOrder perfectOrder;
 
 		protected override void OnStart() {
 			var leftCurrency = Symbol.Name.Substring(0, 3);
@@ -59,13 +68,26 @@ namespace cAlgo.Robots {
 			// Put your deinitialization logic here
 		}
 
+		private bool IsItTimeToTrade() {
+			var hour = (Time.Hour + UTFDiff + 24) % 24;
+			if (hour < TradingResumeHour) return false;
+			if (hour > TradingPauseHour) return false;
+			return true;
+		}
+
+		private bool IsBandWidthConditionPassed() {
+			if (bandwidth1.Result.LastValue < MinBBWidth1) return false;
+			if (bandwidth2.Result.LastValue < MinBBWidth2) return false;
+			return true;
+		}
+
 		private void ExecuteOrder(TradeType tradeType, double allocPercentage, double stopLossInPips, double? takeProfitInPips, string label = null) {
 			var marginVolume = Account.FreeMargin * (allocPercentage / 100d);
 			var maxLost = stopLossInPips * Symbol.PipValue * Symbol.LotSize;
 			var quantity = marginVolume / maxLost;
 			var volume = Symbol.QuantityToVolumeInUnits(quantity); // lot -> volume
 			var normalized = Symbol.NormalizeVolumeInUnits(volume, RoundingMode.Down);
-			var timestamp = Time.ToString("yyyy-MM-dd HH:mm:ss:fff");
+			var timestamp = Time.ToString("yyyy-MM-dd HH:mm:ss");
 			var comment = timestamp;
 			ExecuteMarketOrderAsync(tradeType, Symbol.Name, volume, label, stopLossInPips, takeProfitInPips, comment);
 		}
