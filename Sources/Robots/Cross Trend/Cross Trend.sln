@@ -1,12 +1,11 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.29613.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cross Trend", "Cross Trend\Cross Trend.csproj", "{5150C084-963D-4F16-9C07-30D36EA47660}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bandwidth", "..\..\Indicators\Bandwidth\Bandwidth\Bandwidth.csproj", "{23759216-9401-45D1-901A-D8F09C5101A6}"
-EndProject
+
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Perfect Order", "..\..\Indicators\Perfect Order\Perfect Order\Perfect Order.csproj", "{C64B9D8A-12E1-4332-84E6-D70947A8F219}"
 EndProject
 Global

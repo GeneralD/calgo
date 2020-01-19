@@ -48,8 +48,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BollingerBandsExtension.cs" />
     <Compile Include="Cross Trend.cs" />
+    <Compile Include="InvalidSymbolException.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SymbolExtension.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
@@ -60,10 +63,6 @@
   </Target>
   -->
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Indicators\Bandwidth\Bandwidth\Bandwidth.csproj">
-      <Project>{23759216-9401-45D1-901A-D8F09C5101A6}</Project>
-      <Name>Bandwidth</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\Indicators\Perfect Order\Perfect Order\Perfect Order.csproj">
       <Project>{C64B9D8A-12E1-4332-84E6-D70947A8F219}</Project>
       <Name>Perfect Order</Name>
