@@ -23,7 +23,6 @@ namespace cAlgo {
 		public double TakeProfitInPips { get; set; }
 
 		[Parameter("Trailing Stop", DefaultValue = true)]
-		
 		private bool HasTrailingStop { get; set; }
 
 		[Parameter("Instance Identifier", DefaultValue = "CrossTrend")]
