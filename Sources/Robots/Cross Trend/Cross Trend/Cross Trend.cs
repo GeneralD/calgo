@@ -77,7 +77,7 @@ namespace cAlgo {
 		[Parameter("Min Band Width (Symbol 2)", DefaultValue = 0.003d, MinValue = 0d, MaxValue = 0.01d, Step = 0.0001)]
 		public double MinBollingerBandWidth2 { get; set; }
 
-		[Parameter("Is Symbol 1 Trand Leader", DefaultValue = true)]
+		[Parameter("Is Symbol 1 Trend Leader", DefaultValue = true)]
 		public bool Symbol1IsMoreTrendy { get; set; }
 
 		[Parameter("Min Diff PO Short and Middle", DefaultValue = 3, MinValue = 0, MaxValue = 20, Step = 1)] // In pips
@@ -103,7 +103,7 @@ namespace cAlgo {
 			}*/
 
 			if (SymbolName.Contains("USD")) {
-				throw new InvalidSymbolException("This symbol is already doller-straighten. Try with crossed one.");
+				throw new InvalidSymbolException("This symbol is already dollar-straighten. Try with crossed one.");
 			}
 
 			if (SymbolName.Length != 6) {
@@ -120,11 +120,11 @@ namespace cAlgo {
 			Print($"{Symbols.Count} Symbols, {usdSymbols.Count()} Symbols vs USD");
 
 			if (symbolName1 == null) {
-				throw new InvalidSymbolException($"Symbol {leftCurrency} vs {"USD"} is not found.");
+				throw new InvalidSymbolException($"Symbol {leftCurrency} vs USD is not found.");
 			}
 
 			if (symbolName2 == null) {
-				throw new InvalidSymbolException($"Symbol {rightCurrency} vs {"USD"} is not found.");
+				throw new InvalidSymbolException($"Symbol {rightCurrency} vs USD is not found.");
 			}
 
 			Print("{0} vs {1} is separated to {2}(Symbol 1) and {3}(Symbol 2).", leftCurrency, rightCurrency, symbolName1, symbolName2);
@@ -147,12 +147,12 @@ namespace cAlgo {
 			if (!IsItTimeToTrade()) return;
 
 			// Check signal
-			var tradeType = TradeSignalWithMACD();
+			var tradeType = TradeSignalWithMacd();
 			if (!tradeType.HasValue) return;
 
 			// Check filters
-			if (!IsPerfectOrderConditionPassed(tradeType.Value)) return; // check trand
-			if (!IsBandWidthConditionPassed()) return; // check bolatility
+			if (!IsPerfectOrderConditionPassed(tradeType.Value)) return; // check trend
+			if (!IsBandWidthConditionPassed()) return; // check volatility
 
 			var alreadyOpened = Positions.Any(position => position.Comment == InstanceIdentifier);
 			if (alreadyOpened) return;
@@ -162,7 +162,6 @@ namespace cAlgo {
 		}
 
 		protected override void OnStop() {
-			// Put your deinitialization logic here
 		}
 
 		private bool IsItTimeToTrade() {
@@ -172,7 +171,7 @@ namespace cAlgo {
 			return true;
 		}
 
-		private TradeType? TradeSignalWithMACD() {
+		private TradeType? TradeSignalWithMacd() {
 			var toBuy = _macd.MACD.HasCrossedAbove(_macd.Signal, AllowedLag);
 			var toSell = _macd.MACD.HasCrossedBelow(_macd.Signal, AllowedLag);
 			if (toBuy && !toSell) return TradeType.Buy;
@@ -191,7 +190,6 @@ namespace cAlgo {
 
 			if (diff1 < MinPerfectOrderBetween1And2 * _perfectOrder.Symbol.PipValue) return false;
 			if (diff2 < MinPerfectOrderBetween2And3 * _perfectOrder.Symbol.PipValue) return false;
-
 			return true;
 		}
 
@@ -209,7 +207,7 @@ namespace cAlgo {
 			var normalized = Symbol.NormalizeVolumeInUnits(volume, RoundingMode.Down);
 			var timestamp = Time.ToString("yyyy-MM-dd HH:mm:ss");
 			var comment = timestamp;
-			ExecuteMarketOrderAsync(tradeType, Symbol.Name, volume, label, stopLossInPips, takeProfitInPips, comment, trailing, result => {
+			ExecuteMarketOrderAsync(tradeType, Symbol.Name, normalized, label, stopLossInPips, takeProfitInPips, comment, trailing, result => {
 				if (result.IsSuccessful) return;
 				Print(result.Error.ToString());
 			});
