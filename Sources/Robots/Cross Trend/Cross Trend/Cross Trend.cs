@@ -4,10 +4,31 @@ using cAlgo.API;
 using cAlgo.API.Indicators;
 using cAlgo.API.Internals;
 using cAlgo.Indicators;
+using System.Collections.Generic;
 
 namespace cAlgo.Robots {
 	[Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.None)]
 	public class CrossTrend : Robot {
+
+		#region Trading
+		[Parameter("Trading Volume", DefaultValue = 0.1, MinValue = 0.01, MaxValue = 10)]
+		public double TradingPips { get; set; }
+
+		[Parameter("Trading Risk", DefaultValue = 1, MinValue = 0, MaxValue = 100)]
+		public double TradingRisk { get; set; }
+
+		[Parameter("TakeProfit Pips", DefaultValue = 35, MinValue = 5, MaxValue = 100, Step = 1)]
+		public double SLInPips { get; set; }
+
+		[Parameter("StopLoss Pips", DefaultValue = 35, MinValue = 5, MaxValue = 100, Step = 1)]
+		public double TPInPips { get; set; }
+
+		[Parameter("Trailing Stop", DefaultValue = true)]
+		private bool HasTrailingStop { get; set; }
+
+		[Parameter("Instance Identifier", DefaultValue = "CrossTrend")]
+		private string InstanceIdentifier { get; set; }
+		#endregion
 
 		#region Indicator Params
 		[Parameter("BB MA Type", DefaultValue = MovingAverageType.Simple)]
@@ -75,11 +96,15 @@ namespace cAlgo.Robots {
 		private MacdCrossOver macd;
 
 		protected override void OnStart() {
+			/*if (IsBacktesting) {
+				throw new Exception("Backtesting doesn't support checking other symbols. So this robot is not compatible with optimization and backtesting.");
+			}*/
+
 			if (SymbolName.Contains("USD")) {
 				throw new InvalidSymbolException("This symbol is already doller-straighten. Try with crossed one.");
 			}
 
-			if (SymbolName.Count() != 6) {
+			if (SymbolName.Length != 6) {
 				throw new InvalidSymbolException("This is not Forex symbol. Is this gas, oil or something like stock?");
 			}
 
@@ -87,8 +112,18 @@ namespace cAlgo.Robots {
 			var rightCurrency = Symbol.RightCurrency();
 			var usdSymbols = Symbols.Where(s => s.Contains("USD"));
 
-			var symbolName1 = usdSymbols.First(s => s.Contains(leftCurrency));
-			var symbolName2 = usdSymbols.First(s => s.Contains(rightCurrency));
+			var symbolName1 = usdSymbols.FirstOrDefault(s => s.Contains(leftCurrency));
+			var symbolName2 = usdSymbols.FirstOrDefault(s => s.Contains(rightCurrency));
+
+			Print(String.Format("{0} Symbols, {1} Symbols vs USD", Symbols.Count, usdSymbols.Count()));
+
+			if (symbolName1 == null) {
+				throw new InvalidSymbolException(String.Format("Symbol {0} vs {1} is not found.", leftCurrency, "USD"));
+			}
+
+			if (symbolName2 == null) {
+				throw new InvalidSymbolException(String.Format("Symbol {0} vs {1} is not found.", rightCurrency, "USD"));
+			}
 
 			Print("{0} vs {1} is separeted to {2}(Symbol 1) and {3}(Symbol 2).", leftCurrency, rightCurrency, symbolName1, symbolName2);
 
@@ -117,8 +152,11 @@ namespace cAlgo.Robots {
 			if (!IsPerfectOrderConditionPassed(tradeType.Value)) return; // check trand
 			if (!IsBandWidthConditionPassed()) return; // check bolatility
 
+			var alreadyOpened = Positions.Any(position => position.Comment == InstanceIdentifier);
+			if (alreadyOpened) return;
+
 			// Order
-			//ExecuteOrder();
+			ExecuteOrder(tradeType.Value, TradingRisk, TradingPips, SLInPips, TPInPips, HasTrailingStop, InstanceIdentifier);
 		}
 
 		protected override void OnStop() {
@@ -161,7 +199,7 @@ namespace cAlgo.Robots {
 			return true;
 		}
 
-		private void ExecuteOrder(TradeType tradeType, double allocPercentage, double allocLots, double stopLossInPips, double? takeProfitInPips = null, string label = null) {
+		private void ExecuteOrder(TradeType tradeType, double allocPercentage, double allocLots, double stopLossInPips, double? takeProfitInPips = null, bool trailing = false, string label = null) {
 			var marginVolume = Account.FreeMargin * (allocPercentage / 100d);
 			var maxLost = stopLossInPips * Symbol.PipValue * Symbol.LotSize;
 			var quantity = marginVolume / maxLost + allocLots;
@@ -169,7 +207,7 @@ namespace cAlgo.Robots {
 			var normalized = Symbol.NormalizeVolumeInUnits(volume, RoundingMode.Down);
 			var timestamp = Time.ToString("yyyy-MM-dd HH:mm:ss");
 			var comment = timestamp;
-			ExecuteMarketOrderAsync(tradeType, Symbol.Name, volume, label, stopLossInPips, takeProfitInPips, comment, result => {
+			ExecuteMarketOrderAsync(tradeType, Symbol.Name, volume, label, stopLossInPips, takeProfitInPips, comment, trailing, result => {
 				if (result.IsSuccessful) return;
 				Print(result.Error.ToString());
 			});
