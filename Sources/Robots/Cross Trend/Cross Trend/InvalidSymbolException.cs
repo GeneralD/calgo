@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Serialization;
 
-namespace cAlgo.Robots {
+namespace cAlgo {
 	[Serializable]
 	internal class InvalidSymbolException : Exception {
 		public InvalidSymbolException() {

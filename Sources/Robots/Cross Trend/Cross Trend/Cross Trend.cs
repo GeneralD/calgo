@@ -1,15 +1,14 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using cAlgo.API;
 using cAlgo.API.Indicators;
-using cAlgo.API.Internals;
-using cAlgo.Indicators;
-using System.Collections.Generic;
 
-namespace cAlgo.Robots {
+namespace cAlgo {
 	[Robot(TimeZone = TimeZones.UTC, AccessRights = AccessRights.None)]
 	public class CrossTrend : Robot {
 
+		// ReSharper disable MemberCanBePrivate.Global
+		// ReSharper disable UnusedAutoPropertyAccessor.Global
+		// ReSharper disable UnusedAutoPropertyAccessor.Local
 		#region Trading
 		[Parameter("Trading Volume", DefaultValue = 0.1, MinValue = 0.01, MaxValue = 10)]
 		public double TradingPips { get; set; }
@@ -18,12 +17,13 @@ namespace cAlgo.Robots {
 		public double TradingRisk { get; set; }
 
 		[Parameter("TakeProfit Pips", DefaultValue = 35, MinValue = 5, MaxValue = 100, Step = 1)]
-		public double SLInPips { get; set; }
+		public double StopLossInPips { get; set; }
 
 		[Parameter("StopLoss Pips", DefaultValue = 35, MinValue = 5, MaxValue = 100, Step = 1)]
-		public double TPInPips { get; set; }
+		public double TakeProfitInPips { get; set; }
 
 		[Parameter("Trailing Stop", DefaultValue = true)]
+		
 		private bool HasTrailingStop { get; set; }
 
 		[Parameter("Instance Identifier", DefaultValue = "CrossTrend")]
@@ -32,39 +32,39 @@ namespace cAlgo.Robots {
 
 		#region Indicator Params
 		[Parameter("BB MA Type", DefaultValue = MovingAverageType.Simple)]
-		public MovingAverageType BBMAType { get; set; }
+		public MovingAverageType BollingerBandMovingAverageType { get; set; }
 
 		[Parameter("BB Period", DefaultValue = 20, MinValue = 16, MaxValue = 24, Step = 1)]
-		public int BBPeriod { get; set; }
+		public int BollingerBandPeriod { get; set; }
 
 		[Parameter("BB Standard Deviation", DefaultValue = 2.0, MinValue = 1.7, MaxValue = 2.3, Step = 0.1)]
-		public double BBStandardDeviation { get; set; }
+		public double BollingerBandStandardDeviation { get; set; }
 
 		[Parameter("PO MA Type", DefaultValue = MovingAverageType.TimeSeries)]
-		public MovingAverageType POMAType { get; set; }
+		public MovingAverageType PerfectOrderMovingAverageType { get; set; }
 
 		[Parameter("PO Short Period", DefaultValue = 20, MinValue = 17, MaxValue = 23, Step = 1)]
-		public int POPeriod1 { get; set; }
+		public int PerfectOrderShortPeriod { get; set; }
 
 		[Parameter("PO Middle Period", DefaultValue = 50, MinValue = 44, MaxValue = 56, Step = 2)]
-		public int POPeriod2 { get; set; }
+		public int PerfectOrderMiddlePeriod { get; set; }
 
 		[Parameter("PO Long Period", DefaultValue = 200, MinValue = 185, MaxValue = 215, Step = 5)]
-		public int POPeriod3 { get; set; }
+		public int PerfectOrderLongPeriod { get; set; }
 
 		[Parameter("MACD Long Cycle", DefaultValue = 26, MinValue = 26, MaxValue = 32, Step = 1)]
-		public int MACDLongCycle { get; set; }
+		public int MacdLongCycle { get; set; }
 
 		[Parameter("MACD Short Cycle", DefaultValue = 20, MinValue = 16, MaxValue = 24, Step = 1)]
-		public int MACDShortCycle { get; set; }
+		public int MacdShortCycle { get; set; }
 
 		[Parameter("MACD Signal Period", DefaultValue = 16, MinValue = 9, MaxValue = 16, Step = 1)]
-		public int MACDSignalPeriod { get; set; }
+		public int MacdSignalPeriod { get; set; }
 		#endregion
 
 		#region Trade Conditions
 		[Parameter("Setting TimeZone", DefaultValue = +9, MinValue = -12, MaxValue = +12)]
-		public int UTFDiff { get; set; }
+		public int UtfDiff { get; set; }
 
 		[Parameter("When Resume Trading", DefaultValue = 16, MinValue = 0, MaxValue = 24)]
 		public int TradingResumeHour { get; set; }
@@ -73,27 +73,30 @@ namespace cAlgo.Robots {
 		public int TradingPauseHour { get; set; }
 
 		[Parameter("Min Band Width (Symbol 1)", DefaultValue = 0.003d, MinValue = 0d, MaxValue = 0.01d, Step = 0.0001)]
-		public double MinBBWidth1 { get; set; }
+		public double MinBollingerBandWidth1 { get; set; }
 
 		[Parameter("Min Band Width (Symbol 2)", DefaultValue = 0.003d, MinValue = 0d, MaxValue = 0.01d, Step = 0.0001)]
-		public double MinBBWidth2 { get; set; }
+		public double MinBollingerBandWidth2 { get; set; }
 
 		[Parameter("Is Symbol 1 Trand Leader", DefaultValue = true)]
 		public bool Symbol1IsMoreTrendy { get; set; }
 
 		[Parameter("Min Diff PO Short and Middle", DefaultValue = 3, MinValue = 0, MaxValue = 20, Step = 1)] // In pips
-		public double MinPOBetween1and2 { get; set; }
+		public double MinPerfectOrderBetween1And2 { get; set; }
 
 		[Parameter("Min Diff PO Middle and Long", DefaultValue = 3, MinValue = 0, MaxValue = 20, Step = 1)] // In pips
-		public double MinPOBetween2and3 { get; set; }
+		public double MinPerfectOrderBetween2And3 { get; set; }
 
 		[Parameter("Allowed Lag in Number of Candle", DefaultValue = 3, MinValue = 1, MaxValue = 6, Step = 1)]
 		public int AllowedLag { get; set; }
 		#endregion
+		// ReSharper restore MemberCanBePrivate.Global
+		// ReSharper restore UnusedAutoPropertyAccessor.Global
+		// ReSharper restore UnusedAutoPropertyAccessor.Local
 
-		private BollingerBands bollinger1, bollinger2;
-		private PerfectOrder perfectOrder;
-		private MacdCrossOver macd;
+		private BollingerBands _bollinger1, _bollinger2;
+		private PerfectOrder _perfectOrder;
+		private MacdCrossOver _macd;
 
 		protected override void OnStart() {
 			/*if (IsBacktesting) {
@@ -110,34 +113,34 @@ namespace cAlgo.Robots {
 
 			var leftCurrency = Symbol.LeftCurrency();
 			var rightCurrency = Symbol.RightCurrency();
-			var usdSymbols = Symbols.Where(s => s.Contains("USD"));
+			var usdSymbols = Symbols.Where(s => s.Contains("USD")).ToList();
 
 			var symbolName1 = usdSymbols.FirstOrDefault(s => s.Contains(leftCurrency));
 			var symbolName2 = usdSymbols.FirstOrDefault(s => s.Contains(rightCurrency));
 
-			Print(String.Format("{0} Symbols, {1} Symbols vs USD", Symbols.Count, usdSymbols.Count()));
+			Print($"{Symbols.Count} Symbols, {usdSymbols.Count()} Symbols vs USD");
 
 			if (symbolName1 == null) {
-				throw new InvalidSymbolException(String.Format("Symbol {0} vs {1} is not found.", leftCurrency, "USD"));
+				throw new InvalidSymbolException($"Symbol {leftCurrency} vs {"USD"} is not found.");
 			}
 
 			if (symbolName2 == null) {
-				throw new InvalidSymbolException(String.Format("Symbol {0} vs {1} is not found.", rightCurrency, "USD"));
+				throw new InvalidSymbolException($"Symbol {rightCurrency} vs {"USD"} is not found.");
 			}
 
-			Print("{0} vs {1} is separeted to {2}(Symbol 1) and {3}(Symbol 2).", leftCurrency, rightCurrency, symbolName1, symbolName2);
+			Print("{0} vs {1} is separated to {2}(Symbol 1) and {3}(Symbol 2).", leftCurrency, rightCurrency, symbolName1, symbolName2);
 
-			var Series1 = MarketData.GetSeries(symbolName1, MarketSeries.TimeFrame);
-			var Series2 = MarketData.GetSeries(symbolName2, MarketSeries.TimeFrame);
+			var series1 = MarketData.GetSeries(symbolName1, MarketSeries.TimeFrame);
+			var series2 = MarketData.GetSeries(symbolName2, MarketSeries.TimeFrame);
 
-			bollinger1 = Indicators.BollingerBands(Series1.Close, BBPeriod, BBStandardDeviation, BBMAType);
-			bollinger2 = Indicators.BollingerBands(Series2.Close, BBPeriod, BBStandardDeviation, BBMAType);
+			_bollinger1 = Indicators.BollingerBands(series1.Close, BollingerBandPeriod, BollingerBandStandardDeviation, BollingerBandMovingAverageType);
+			_bollinger2 = Indicators.BollingerBands(series2.Close, BollingerBandPeriod, BollingerBandStandardDeviation, BollingerBandMovingAverageType);
 
-			var StrongerTrendSeries = Symbol1IsMoreTrendy ? Series1 : Series2;
-			perfectOrder = Indicators.GetIndicator<PerfectOrder>(StrongerTrendSeries.Close, POMAType, POPeriod1, POPeriod2, POPeriod3);
+			var strongerTrendSeries = Symbol1IsMoreTrendy ? series1 : series2;
+			_perfectOrder = Indicators.GetIndicator<PerfectOrder>(strongerTrendSeries.Close, PerfectOrderMovingAverageType, PerfectOrderShortPeriod, PerfectOrderMiddlePeriod, PerfectOrderLongPeriod);
 
-			var WeekTrendSeries = !Symbol1IsMoreTrendy ? Series1 : Series2;
-			macd = Indicators.MacdCrossOver(WeekTrendSeries.Close, MACDLongCycle, MACDShortCycle, MACDSignalPeriod);
+			var weekTrendSeries = !Symbol1IsMoreTrendy ? series1 : series2;
+			_macd = Indicators.MacdCrossOver(weekTrendSeries.Close, MacdLongCycle, MacdShortCycle, MacdSignalPeriod);
 		}
 
 		protected override void OnTick() {
@@ -156,7 +159,7 @@ namespace cAlgo.Robots {
 			if (alreadyOpened) return;
 
 			// Order
-			ExecuteOrder(tradeType.Value, TradingRisk, TradingPips, SLInPips, TPInPips, HasTrailingStop, InstanceIdentifier);
+			ExecuteOrder(tradeType.Value, TradingRisk, TradingPips, StopLossInPips, TakeProfitInPips, HasTrailingStop, InstanceIdentifier);
 		}
 
 		protected override void OnStop() {
@@ -164,38 +167,38 @@ namespace cAlgo.Robots {
 		}
 
 		private bool IsItTimeToTrade() {
-			var hour = (Time.Hour + UTFDiff + 24) % 24;
+			var hour = (Time.Hour + UtfDiff + 24) % 24;
 			if (hour < TradingResumeHour) return false;
 			if (hour > TradingPauseHour) return false;
 			return true;
 		}
 
 		private TradeType? TradeSignalWithMACD() {
-			var toBuy = macd.MACD.HasCrossedAbove(macd.Signal, AllowedLag);
-			var toSell = macd.MACD.HasCrossedBelow(macd.Signal, AllowedLag);
+			var toBuy = _macd.MACD.HasCrossedAbove(_macd.Signal, AllowedLag);
+			var toSell = _macd.MACD.HasCrossedBelow(_macd.Signal, AllowedLag);
 			if (toBuy && !toSell) return TradeType.Buy;
 			if (toSell && !toBuy) return TradeType.Sell;
 			return null;
 		}
 
 		private bool IsPerfectOrderConditionPassed(TradeType tradeType) {
-			var diff1 = perfectOrder.MA1.LastValue - perfectOrder.MA2.LastValue;
-			var diff2 = perfectOrder.MA2.LastValue - perfectOrder.MA3.LastValue;
+			var diff1 = _perfectOrder.MovingAverage1.LastValue - _perfectOrder.MovingAverage2.LastValue;
+			var diff2 = _perfectOrder.MovingAverage2.LastValue - _perfectOrder.MovingAverage3.LastValue;
 
-			if (Symbol.DoesAffectToSameDirectionWith(perfectOrder.Symbol)) {
+			if (Symbol.DoesAffectToSameDirectionWith(_perfectOrder.Symbol)) {
 				diff1 *= -1;
 				diff2 *= -1;
 			}
 
-			if (diff1 < MinPOBetween1and2 * perfectOrder.Symbol.PipValue) return false;
-			if (diff2 < MinPOBetween2and3 * perfectOrder.Symbol.PipValue) return false;
+			if (diff1 < MinPerfectOrderBetween1And2 * _perfectOrder.Symbol.PipValue) return false;
+			if (diff2 < MinPerfectOrderBetween2And3 * _perfectOrder.Symbol.PipValue) return false;
 
 			return true;
 		}
 
 		private bool IsBandWidthConditionPassed() {
-			if (bollinger1.LastWidth() < MinBBWidth1) return false;
-			if (bollinger2.LastWidth() < MinBBWidth2) return false;
+			if (_bollinger1.LastWidth() < MinBollingerBandWidth1) return false;
+			if (_bollinger2.LastWidth() < MinBollingerBandWidth2) return false;
 			return true;
 		}
 
