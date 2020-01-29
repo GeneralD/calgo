@@ -1,6 +1,6 @@
 ﻿using cAlgo.API.Internals;
 
-static class SymbolExtension {
+internal static class SymbolExtension {
 	public static string LeftCurrency(this Symbol symbol) {
 		return symbol.Name.Substring(0, 3);
 	}
