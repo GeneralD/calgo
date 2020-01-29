@@ -1,11 +1,7 @@
-﻿using System;
-using System.Net;
-using cAlgo.API;
-using cAlgo.API.Internals;
-using cAlgo.API.Indicators;
-using cAlgo.Indicators;
+﻿using cAlgo.API;
 using Newtonsoft.Json;
 using System.Collections.Generic;
+using EasyHttp.Http;
 
 namespace cAlgo {
 	[Indicator(IsOverlay = false, TimeZone = TimeZones.UTC, AccessRights = AccessRights.Internet)]
@@ -20,15 +16,9 @@ namespace cAlgo {
 		private readonly string NewsURL = "https://cdn-nfs.faireconomy.media/ff_calendar_thisweek.json";
 
 		protected override void Initialize() {
-			ServicePointManager.Expect100Continue = true;
-			ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
-			var client = new WebClient();
-			var request = WebRequest.Create(NewsURL) as HttpWebRequest;
-			request.Method = "GET";
-			request.ContentType = "application/json";
-			request.Accept = "application/json";
-			var result = client.DownloadString(NewsURL);
-			var events = JsonConvert.DeserializeObject<List<Event>>(result);
+			var http = new HttpClient();
+			var result = http.Get(NewsURL);
+			var events = JsonConvert.DeserializeObject<List<Event>>(result.RawText);
 			Print(events.Count);
 		}
 
