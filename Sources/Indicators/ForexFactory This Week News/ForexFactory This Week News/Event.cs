@@ -10,7 +10,7 @@ public class Event {
 	public String Country { get; set; }
 
 	[JsonProperty("date")]
-	public String Date { get; set; }
+	public DateTime Date { get; set; }
 
 	[JsonProperty("impact")]
 	public String Impact { get; set; }
