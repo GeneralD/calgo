@@ -1,5 +1,4 @@
 ﻿using System;
-using cAlgo.API;
 using Newtonsoft.Json;
 
 [JsonObject]

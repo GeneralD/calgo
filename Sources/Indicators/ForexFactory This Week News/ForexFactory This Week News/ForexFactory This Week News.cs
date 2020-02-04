@@ -1,10 +1,13 @@
 ﻿using cAlgo.API;
-using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Text;
 using System.Linq;
-using System;
+using System.IO;
+using Newtonsoft.Json;
+using CsvHelper;
+
 
 namespace cAlgo {
 	[Indicator(IsOverlay = true, TimeZone = TimeZones.UTC, AccessRights = AccessRights.FullAccess)]
@@ -32,10 +35,8 @@ namespace cAlgo {
 		[Parameter("List till next N days", DefaultValue = 3, MinValue = 0, MaxValue = 5)]
 		public int ShowFutureDaysCount { get; set; }
 
-		#endregion
-
-		#region Definitions
-		private readonly string NewsURL = "https://cdn-nfs.faireconomy.media/ff_calendar_thisweek.json";
+		[Parameter("News Source URL (JSON or CSV)", DefaultValue = "https://cdn-nfs.faireconomy.media/ff_calendar_thisweek.json")]
+		public string NewsSourceURL { get; set; }
 		#endregion
 
 		private IEnumerable<Event> _events;
@@ -45,15 +46,15 @@ namespace cAlgo {
 			}
 
 			set {
-				var impacts = new Tuple<bool, Impact>[] {
-					new Tuple<bool, Impact>(ShowHoliday, Impact.Holiday),
-					new Tuple<bool, Impact>(ShowHigh, Impact.High),
-					new Tuple<bool, Impact>(ShowMedium, Impact.Medium),
-					new Tuple<bool, Impact>(ShowLow, Impact.Low)
-   				};
+				var impacts = new Dictionary<Impact, bool>() {
+					{ Impact.Holiday, ShowHoliday },
+					{ Impact.High, ShowHigh },
+					{ Impact.Medium, ShowMedium },
+					{ Impact.Low, ShowLow },
+				};
 				_events = value
 					.Where(e => !FilterWithSymbol || SymbolName.Contains(e.Country.ToString()))
-					.Where(e => impacts.All(i => i.Item1 || i.Item2 != e.Impact))
+					.Where(e => impacts.All(i => i.Value || i.Key != e.Impact))
 					.OrderBy(e => e.Date);
 				DrawEvents();
 			}
@@ -61,15 +62,14 @@ namespace cAlgo {
 
 		#region Lifecycle Members
 		protected override void Initialize() {
+			// Get news source from web
 			ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
 			var webClient = new WebClient {
 				Encoding = Encoding.GetEncoding("utf-8")
 			};
-			var result = webClient.DownloadString(NewsURL);
-
-			Events = JsonConvert.DeserializeObject<List<Event>>(result, new JsonSerializerSettings {
-				DateTimeZoneHandling = DateTimeZoneHandling.Utc
-			});
+			var result = webClient.DownloadString(NewsSourceURL);
+			var hasJsonSuffix = NewsSourceURL.EndsWith(".json");
+			Events = Parse(result, hasJsonSuffix);
 
 			Application.UserTimeOffsetChanged += UserTimeOffsetChanged;
 			Chart.ScrollChanged += ScrollChanged;
@@ -92,10 +92,25 @@ namespace cAlgo {
 
 		#endregion
 
+		private IEnumerable<Event> Parse(string result, bool asJson) {
+			if (asJson)
+				return JsonConvert.DeserializeObject<List<Event>>(result, new JsonSerializerSettings {
+					DateTimeZoneHandling = DateTimeZoneHandling.Utc
+				});
+
+			// As CSV
+			using (var reader = new StringReader(result))
+			using (var parser = new CsvParser(reader))
+			using (var csvReader = new CsvReader(parser)) {
+				// FIXME: Date's time is always gonna be 0:00
+				return csvReader.GetRecords<Event>().ToList();
+			}
+		}
+
 		private void DrawEvents(bool drawLine = true, bool drawList = true, TimeSpan? updatedUserTimeOffset = null) {
 			if (drawLine)
 				Events.ForEach(e => {
-					var name = String.Format("{0}|{1}|{2}", e.Title, e.Country, e.Date);
+					var name = string.Format("{0}|{1}|{2}", e.Title, e.Country, e.Date);
 					Chart.DrawVerticalLine(name, e.Date, ImpactColor(e.Impact));
 				});
 
@@ -121,7 +136,9 @@ namespace cAlgo {
 					.TakeLast(ListDisplayCount)
 					.Select(e => {
 						var userTimeString = e.Date.Add(offset).ToString("MMM dd yyyy HH:mm");
-						return new ValueTuple<Impact, string>(e.Impact, string.Format("{0}\t{1}\t{2}", userTimeString, e.Country.ToString(), e.Title));
+						var text = string.Format("{0}\t{1}\t{2}", userTimeString, e.Country.ToString(), e.Title);
+						var impact = e.Impact;
+						return new { impact, text };
 					});
 				// All importaces
 				var impacts = Enum.GetValues(typeof(Impact)).Cast<Impact>();
@@ -130,7 +147,7 @@ namespace cAlgo {
 					var color = ImpactColor(impact);
 					var newsList = textLines
 					// Skip the line (with empty) if the news is different importance
-					.Select(line => line.Item1 == impact ? line.Item2 : string.Empty)
+					.Select(line => line.impact == impact ? line.text : string.Empty)
 					// Joint lines with line break 
 					.Aggregate(string.Empty, (accum, str) => accum + str + "\n");
 					Chart.DrawStaticText("News List " + impact, newsList, VerticalAlignment.Top, HorizontalAlignment.Left, color);
