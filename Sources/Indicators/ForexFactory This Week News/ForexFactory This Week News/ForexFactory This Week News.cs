@@ -102,8 +102,7 @@ namespace cAlgo {
 			using (var reader = new StringReader(result))
 			using (var parser = new CsvParser(reader))
 			using (var csvReader = new CsvReader(parser)) {
-				// FIXME: Date's time is always gonna be 0:00
-				return csvReader.GetRecords<Event>().ToList();
+				return csvReader.GetRecords<CsvEvent>().Select(csv => csv.Event).ToList();
 			}
 		}
 
@@ -117,10 +116,10 @@ namespace cAlgo {
 			if (drawList) {
 				var firstBar = Chart.FirstVisibleBarIndex;
 				var lastBar = Chart.LastVisibleBarIndex;
-				var firstBarTime = MarketSeries.OpenTime[firstBar];
-				var lastBarTime = MarketSeries.OpenTime[lastBar];
+				var firstBarTime = Bars.OpenTimes[firstBar];
+				var lastBarTime = Bars.OpenTimes[lastBar];
 				var isScrolledToRightEdge = firstBar + Chart.MaxVisibleBars - 1 > lastBar;
-				var showTillTime = MarketSeries.OpenTime.LastValue.AddDays(ShowFutureDaysCount);
+				var showTillTime = Bars.OpenTimes.LastValue.AddDays(ShowFutureDaysCount);
 				var offset = updatedUserTimeOffset ?? Application.UserTimeOffset;
 				// Print("List displays news in range: {0} ~ {1}", firstBarTime.Add(offset).ToString("MMM dd yyyy HH:mm"), lastBarTime.Add(offset).ToString("MMM dd yyyy HH:mm"));
 
