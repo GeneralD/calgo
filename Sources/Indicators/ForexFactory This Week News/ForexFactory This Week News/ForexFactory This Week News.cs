@@ -1,13 +1,12 @@
-﻿using cAlgo.API;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Net;
 using System.Text;
-using System.Linq;
-using System.IO;
-using Newtonsoft.Json;
+using cAlgo.API;
 using CsvHelper;
-
+using Newtonsoft.Json;
 
 namespace cAlgo {
 	[Indicator(IsOverlay = true, TimeZone = TimeZones.UTC, AccessRights = AccessRights.FullAccess)]
@@ -46,12 +45,8 @@ namespace cAlgo {
 			}
 
 			set {
-				var impacts = new Dictionary<Impact, bool>() {
-					{ Impact.Holiday, ShowHoliday },
-					{ Impact.High, ShowHigh },
-					{ Impact.Medium, ShowMedium },
-					{ Impact.Low, ShowLow },
-				};
+				var impacts = new Dictionary<Impact, bool>() { { Impact.Holiday, ShowHoliday }, { Impact.High, ShowHigh }, { Impact.Medium, ShowMedium }, { Impact.Low, ShowLow },
+					};
 				_events = value
 					.Where(e => !FilterWithSymbol || SymbolName.Contains(e.Country.ToString()))
 					.Where(e => impacts.All(i => i.Value || i.Key != e.Impact))
@@ -63,7 +58,7 @@ namespace cAlgo {
 		#region Lifecycle Members
 		protected override void Initialize() {
 			// Get news source from web
-			ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+			ServicePointManager.SecurityProtocol = (SecurityProtocolType) 3072;
 			var webClient = new WebClient {
 				Encoding = Encoding.GetEncoding("utf-8")
 			};
@@ -82,7 +77,7 @@ namespace cAlgo {
 
 		private void UserTimeOffsetChanged(UserTimeOffsetChangedEventArgs args) {
 			Events
-			.ForEach(e => Print("Date: {0}, Title: {1}", e.Date.Add(args.UserTimeOffset).ToString("MMM dd yyyy HH:mm"), e.Title));
+				.ForEach(e => Print("Date: {0}, Title: {1}", e.Date.Add(args.UserTimeOffset).ToString("MMM dd yyyy HH:mm"), e.Title));
 			DrawEvents(false, true, args.UserTimeOffset); // Redraw datetime with user time offset
 		}
 
@@ -99,11 +94,13 @@ namespace cAlgo {
 				});
 
 			// As CSV
-			using (var reader = new StringReader(result))
-			using (var parser = new CsvParser(reader))
-			using (var csvReader = new CsvReader(parser)) {
+			using(var reader = new StringReader(result))
+			using(var parser = new CsvParser(reader))
+			using(var csvReader = new CsvReader(parser)) {
 				// FIXME: Date's time is always gonna be 0:00
-				return csvReader.GetRecords<Event>().ToList();
+				return csvReader.GetRecords<CsvEvent>()
+					.Select(csv => csv.Event)
+					.ToList();
 			}
 		}
 
@@ -146,10 +143,10 @@ namespace cAlgo {
 				impacts.ForEach(impact => {
 					var color = ImpactColor(impact);
 					var newsList = textLines
-					// Skip the line (with empty) if the news is different importance
-					.Select(line => line.impact == impact ? line.text : string.Empty)
-					// Joint lines with line break 
-					.Aggregate(string.Empty, (accum, str) => accum + str + "\n");
+						// Skip the line (with empty) if the news is different importance
+						.Select(line => line.impact == impact ? line.text : string.Empty)
+						// Joint lines with line break
+						.Aggregate(string.Empty, (accum, str) => accum + str + "\n");
 					Chart.DrawStaticText("News List " + impact, newsList, VerticalAlignment.Top, HorizontalAlignment.Left, color);
 				});
 			}
