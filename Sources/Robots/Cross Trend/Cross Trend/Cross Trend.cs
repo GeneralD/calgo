@@ -98,10 +98,6 @@ namespace cAlgo {
 		private MacdCrossOver _macd;
 
 		protected override void OnStart() {
-			/*if (IsBacktesting) {
-				throw new Exception("Backtesting doesn't support checking other symbols. So this robot is not compatible with optimization and backtesting.");
-			}*/
-
 			if (SymbolName.Contains("USD")) {
 				throw new InvalidSymbolException("This symbol is already dollar-straighten. Try with crossed one.");
 			}
@@ -129,17 +125,17 @@ namespace cAlgo {
 
 			Print("{0} vs {1} is separated to {2}(Symbol 1) and {3}(Symbol 2).", leftCurrency, rightCurrency, symbolName1, symbolName2);
 
-			var series1 = MarketData.GetSeries(symbolName1, MarketSeries.TimeFrame);
-			var series2 = MarketData.GetSeries(symbolName2, MarketSeries.TimeFrame);
+			var series1 = MarketData.GetBars(TimeFrame, symbolName1);
+			var series2 = MarketData.GetBars(TimeFrame, symbolName2);
 
-			_bollinger1 = Indicators.BollingerBands(series1.Close, BollingerBandPeriod, BollingerBandStandardDeviation, BollingerBandMovingAverageType);
-			_bollinger2 = Indicators.BollingerBands(series2.Close, BollingerBandPeriod, BollingerBandStandardDeviation, BollingerBandMovingAverageType);
+			_bollinger1 = Indicators.BollingerBands(series1.ClosePrices, BollingerBandPeriod, BollingerBandStandardDeviation, BollingerBandMovingAverageType);
+			_bollinger2 = Indicators.BollingerBands(series2.ClosePrices, BollingerBandPeriod, BollingerBandStandardDeviation, BollingerBandMovingAverageType);
 
 			var strongerTrendSeries = Symbol1IsMoreTrendy ? series1 : series2;
-			_perfectOrder = Indicators.GetIndicator<PerfectOrder>(strongerTrendSeries.Close, PerfectOrderMovingAverageType, PerfectOrderShortPeriod, PerfectOrderMiddlePeriod, PerfectOrderLongPeriod);
+			_perfectOrder = Indicators.GetIndicator<PerfectOrder>(strongerTrendSeries.ClosePrices, PerfectOrderMovingAverageType, PerfectOrderShortPeriod, PerfectOrderMiddlePeriod, PerfectOrderLongPeriod);
 
 			var weekTrendSeries = !Symbol1IsMoreTrendy ? series1 : series2;
-			_macd = Indicators.MacdCrossOver(weekTrendSeries.Close, MacdLongCycle, MacdShortCycle, MacdSignalPeriod);
+			_macd = Indicators.MacdCrossOver(weekTrendSeries.ClosePrices, MacdLongCycle, MacdShortCycle, MacdSignalPeriod);
 		}
 
 		protected override void OnTick() {
@@ -161,8 +157,7 @@ namespace cAlgo {
 			ExecuteOrder(tradeType.Value, TradingRisk, TradingPips, StopLossInPips, TakeProfitInPips, HasTrailingStop, InstanceIdentifier);
 		}
 
-		protected override void OnStop() {
-		}
+		protected override void OnStop() { }
 
 		private bool IsItTimeToTrade() {
 			var hour = (Time.Hour + UtfDiff + 24) % 24;
