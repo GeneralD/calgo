@@ -113,14 +113,14 @@ namespace cAlgo {
 			var symbolName1 = usdSymbols.FirstOrDefault(s => s.Contains(leftCurrency));
 			var symbolName2 = usdSymbols.FirstOrDefault(s => s.Contains(rightCurrency));
 
-			Print($"{Symbols.Count} Symbols, {usdSymbols.Count()} Symbols vs USD");
+			Print("{0} Symbols, {1} Symbols vs USD", Symbols.Count, usdSymbols.Count());
 
 			if (symbolName1 == null) {
-				throw new InvalidSymbolException($"Symbol {leftCurrency} vs USD is not found.");
+				throw new InvalidSymbolException(string.Format("Symbol {0} vs USD is not found.", leftCurrency));
 			}
 
 			if (symbolName2 == null) {
-				throw new InvalidSymbolException($"Symbol {rightCurrency} vs USD is not found.");
+				throw new InvalidSymbolException(string.Format("Symbol {0} vs USD is not found.", rightCurrency));
 			}
 
 			Print("{0} vs {1} is separated to {2}(Symbol 1) and {3}(Symbol 2).", leftCurrency, rightCurrency, symbolName1, symbolName2);
