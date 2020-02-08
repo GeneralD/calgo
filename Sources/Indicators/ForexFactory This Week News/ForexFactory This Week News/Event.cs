@@ -22,6 +22,17 @@ public class Event {
 	public String Previous { get; set; }
 }
 
+public class CsvEvent : Event {
+	public DateTime Time { get; set; }
+
+	public Event Event {
+		get {
+			Date = Date.Add(Time.TimeOfDay);
+			return this;
+		}
+	}
+}
+
 public enum Impact {
 	Holiday,
 	Low,
